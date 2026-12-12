@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 import type { PlayRecord } from '@/lib/db.client';
 import { clearAllPlayRecords, getAllPlayRecords } from '@/lib/db.client';
 
+import ClearAllButton from '@/components/ClearAllButton';
 import ScrollableRow from '@/components/ScrollableRow';
 import VideoCard from '@/components/VideoCard';
 
@@ -76,15 +77,13 @@ export default function ContinueWatching({ className }: ContinueWatchingProps) {
           继续观看
         </h2>
         {!loading && playRecords.length > 0 && (
-          <button
-            className='text-sm text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200'
-            onClick={async () => {
+          <ClearAllButton
+            label='播放记录'
+            onClear={async () => {
               await clearAllPlayRecords();
               setPlayRecords([]);
             }}
-          >
-            清空
-          </button>
+          />
         )}
       </div>
       <ScrollableRow>

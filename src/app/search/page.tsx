@@ -13,6 +13,7 @@ import {
 } from '@/lib/db.client';
 import { SearchResult } from '@/lib/types';
 
+import ClearAllButton from '@/components/ClearAllButton';
 import PageLayout from '@/components/PageLayout';
 import VideoCard from '@/components/VideoCard';
 
@@ -248,15 +249,13 @@ function SearchPageClient() {
               <h2 className='mb-4 text-xl font-bold text-gray-800 text-left dark:text-gray-200'>
                 搜索历史
                 {searchHistory.length > 0 && (
-                  <button
-                    onClick={async () => {
+                  <ClearAllButton
+                    label='搜索历史'
+                    onClear={async () => {
                       await clearSearchHistory();
                       setSearchHistory([]);
                     }}
-                    className='ml-3 text-sm text-gray-500 hover:text-red-500 transition-colors dark:text-gray-400 dark:hover:text-red-500'
-                  >
-                    清空
-                  </button>
+                  />
                 )}
               </h2>
               <div className='flex flex-wrap gap-2'>

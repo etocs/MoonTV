@@ -247,20 +247,21 @@ export async function addSearchHistory(keyword: string): Promise<void> {
   }
 }
 
+// 只有服务端明确确认成功后才允许界面移除列表。登录重定向也可能返回 200。
+async function clearRemoteList(path: string): Promise<void> {
+  const response = await fetch(path, { method: 'DELETE' });
+  if (!response.ok || (await response.json())?.success !== true) {
+    throw new Error(`未能确认清空列表: ${response.status}`);
+  }
+}
+
 /**
  * 清空搜索历史
  */
 export async function clearSearchHistory(): Promise<void> {
   // 数据库模式
   if (STORAGE_TYPE !== 'localstorage') {
-    try {
-      await fetch(`/api/searchhistory`, {
-        method: 'DELETE',
-      });
-    } catch (err) {
-      console.error('清空搜索历史失败:', err);
-    }
-    return;
+    return clearRemoteList('/api/searchhistory');
   }
 
   // localStorage 模式
@@ -479,15 +480,7 @@ export async function toggleFavorite(
 export async function clearAllPlayRecords(): Promise<void> {
   // 数据库模式
   if (STORAGE_TYPE !== 'localstorage') {
-    try {
-      await fetch(`/api/playrecords`, {
-        method: 'DELETE',
-        headers: { 'Content-Type': 'application/json' },
-      });
-    } catch (err) {
-      console.error('清空播放记录失败:', err);
-    }
-    return;
+    return clearRemoteList('/api/playrecords');
   }
 
   // localStorage 模式
@@ -501,15 +494,7 @@ export async function clearAllPlayRecords(): Promise<void> {
 export async function clearAllFavorites(): Promise<void> {
   // 数据库模式
   if (STORAGE_TYPE !== 'localstorage') {
-    try {
-      await fetch(`/api/favorites`, {
-        method: 'DELETE',
-        headers: { 'Content-Type': 'application/json' },
-      });
-    } catch (err) {
-      console.error('清空收藏失败:', err);
-    }
-    return;
+    return clearRemoteList('/api/favorites');
   }
 
   // localStorage 模式

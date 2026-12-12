@@ -13,6 +13,7 @@ import {
 import { DoubanItem, DoubanResult } from '@/lib/types';
 
 import CapsuleSwitch from '@/components/CapsuleSwitch';
+import ClearAllButton from '@/components/ClearAllButton';
 import ContinueWatching from '@/components/ContinueWatching';
 import PageLayout from '@/components/PageLayout';
 import ScrollableRow from '@/components/ScrollableRow';
@@ -149,15 +150,13 @@ function HomeClient() {
                   我的收藏
                 </h2>
                 {favoriteItems.length > 0 && (
-                  <button
-                    className='text-sm text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200'
-                    onClick={async () => {
+                  <ClearAllButton
+                    label='收藏'
+                    onClear={async () => {
                       await clearAllFavorites();
                       setFavoriteItems([]);
                     }}
-                  >
-                    清空
-                  </button>
+                  />
                 )}
               </div>
               <div className='justify-start grid grid-cols-3 gap-x-2 gap-y-14 sm:gap-y-20 px-2 sm:grid-cols-[repeat(auto-fill,_minmax(11rem,_1fr))] sm:gap-x-8 sm:px-4'>
